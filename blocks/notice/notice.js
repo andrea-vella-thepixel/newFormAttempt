@@ -4,7 +4,7 @@ function parseOptions(cell) {
     .filter(Boolean);
 }
 
-function buildNotice(messageEl, type, options, isWide, key){
+function buildNotice(messageEl, type, options, isWide, key) {
   const typeClass = ['info', 'success', 'warning', 'error'].includes(type) ? type : 'info';
   const dismissible = options.includes('dismissible');
   const liveOff = options.includes('off');
