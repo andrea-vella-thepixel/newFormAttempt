@@ -1,0 +1,81 @@
+/* Base */
+.notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.9rem 1rem;
+    border-radius: 0.75rem;
+    border: 1px solid transparent;
+    line-height: 1.4;
+    position: relative;
+}
+
+/* Optional wide modifier (from block option: notice (wide)) */
+.notice.notice--wide {
+    margin-left: max(0px, calc(50% - 45rem)); /* center on large screens */
+    margin-right: max(0px, calc(50% - 45rem));
+}
+
+/* Icon stub (you can swap for an inline SVG if you like) */
+.notice__icon {
+    width: 1.25rem;
+    height: 1.25rem;
+    margin-top: 0.15rem;
+    border-radius: 50%;
+    opacity: 0.9;
+    flex: 0 0 auto;
+}
+
+/* Body content */
+.notice__body {
+    flex: 1 1 auto;
+}
+
+/* Close button */
+.notice__close {
+    appearance: none;
+    border: none;
+    background: none;
+    font-size: 1.1rem;
+    line-height: 1;
+    padding: 0.2rem 0.4rem;
+    cursor: pointer;
+    border-radius: 0.5rem;
+}
+.notice__close:hover,
+.notice__close:focus-visible {
+    outline: none;
+    background: rgba(0,0,0,0.06);
+}
+
+/* Variants */
+.notice--info {
+    background: #eef6ff;
+    border-color: #cde4ff;
+    color: #0b2e4e;
+}
+.notice--info .notice__icon { background: #2b8cff; }
+
+.notice--success {
+    background: #edf9f0;
+    border-color: #c8eeda;
+    color: #12452b;
+}
+.notice--success .notice__icon { background: #30b46a; }
+
+.notice--warning {
+    background: #fff8eb;
+    border-color: #ffe1b0;
+    color: #5a3a04;
+}
+.notice--warning .notice__icon { background: #f4a107; }
+
+.notice--error {
+    background: #fff0f0;
+    border-color: #ffc7c7;
+    color: #5b0a0a;
+}
+.notice--error .notice__icon { background: #e33b3b; }
+
+/* Hide when dismissed via [hidden] */
+.notice[hidden] { display: none !important; }
