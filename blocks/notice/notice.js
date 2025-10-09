@@ -11,13 +11,14 @@ function buildNotice(messageEl, type, options, isWide, key) {
   const isError = typeClass === 'error';
 
   const wrapper = document.createElement('div');
-  wrapper.className = `notice notice--${typeClass}${isWide ? 'notice--wide' : ''}`;
+  wrapper.className = `notice notice-${typeClass} ${isWide ? 'notice-wide' : ''}`;
   wrapper.setAttribute('role', isError ? 'alert' : 'status');
   wrapper.setAttribute('aria-live', liveOff ? 'off' : 'polite');
 
   const body = document.createElement('div');
   body.className = 'notice-body';
   while (messageEl.firstChild) body.appendChild(messageEl.firstChild);
+  wrapper.appendChild(body);
 
   if (dismissible) {
     const btn = document.createElement('button');
@@ -31,7 +32,7 @@ function buildNotice(messageEl, type, options, isWide, key) {
         sessionStorage.setItem(key, 'dismissed');
       } catch (error) { /* empty */ }
     });
-    wrapper.append(btn);
+    wrapper.appendChild(btn);
   }
   return wrapper;
 }
@@ -51,7 +52,7 @@ export default function decorate(block) {
     const key = `notice::${type}::${rawText}`;
 
     try {
-      if (sessionStorage.getItem(rawText) === 'dismissed') {
+      if (sessionStorage.getItem(key) === 'dismissed') {
         row.remove();
         return;
       }
