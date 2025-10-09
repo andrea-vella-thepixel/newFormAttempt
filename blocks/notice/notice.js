@@ -16,13 +16,13 @@ function buildNotice(messageEl, type, options, isWide, key) {
   wrapper.setAttribute('aria-live', liveOff ? 'off' : 'polite');
 
   const body = document.createElement('div');
-  body.className = 'notice__body';
+  body.className = 'notice-body';
   while (messageEl.firstChild) body.appendChild(messageEl.firstChild);
 
   if (dismissible) {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = 'notice__close';
+    btn.className = 'notice-close';
     btn.setAttribute('aria-label', 'Dismiss');
     btn.innerHTML = 'x';
     btn.addEventListener('click', () => {

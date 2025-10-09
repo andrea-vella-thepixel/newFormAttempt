@@ -11,13 +11,13 @@
 }
 
 /* Optional wide modifier (from block option: notice (wide)) */
-.notice.notice--wide {
-    margin-left: max(0px, calc(50% - 45rem)); /* center on large screens */
+.notice.notice-wide {
+    margin-left: max(0px, calc(50% - 45rem));
     margin-right: max(0px, calc(50% - 45rem));
 }
 
 /* Icon stub (you can swap for an inline SVG if you like) */
-.notice__icon {
+.notice-icon {
     width: 1.25rem;
     height: 1.25rem;
     margin-top: 0.15rem;
@@ -27,12 +27,12 @@
 }
 
 /* Body content */
-.notice__body {
+.notice-body {
     flex: 1 1 auto;
 }
 
 /* Close button */
-.notice__close {
+.notice-close {
     appearance: none;
     border: none;
     background: none;
@@ -42,40 +42,55 @@
     cursor: pointer;
     border-radius: 0.5rem;
 }
-.notice__close:hover,
-.notice__close:focus-visible {
+
+.notice-close:hover,
+.notice-close:focus-visible {
     outline: none;
-    background: rgba(0,0,0,0.06);
+    background: rgb(0 0 0 / 6%);
 }
 
 /* Variants */
-.notice--info {
+.notice-info {
     background: #eef6ff;
     border-color: #cde4ff;
     color: #0b2e4e;
 }
-.notice--info .notice__icon { background: #2b8cff; }
 
-.notice--success {
+.notice-info .notice-icon {
+    background: #2b8cff;
+}
+
+.notice-success {
     background: #edf9f0;
     border-color: #c8eeda;
     color: #12452b;
 }
-.notice--success .notice__icon { background: #30b46a; }
 
-.notice--warning {
+.notice-success .notice-icon {
+    background: #30b46a;
+}
+
+.notice-warning {
     background: #fff8eb;
     border-color: #ffe1b0;
     color: #5a3a04;
 }
-.notice--warning .notice__icon { background: #f4a107; }
 
-.notice--error {
+.notice-warning .notice-icon {
+    background: #f4a107;
+}
+
+.notice-error {
     background: #fff0f0;
     border-color: #ffc7c7;
     color: #5b0a0a;
 }
-.notice--error .notice__icon { background: #e33b3b; }
+
+.notice-error .notice-icon {
+    background: #e33b3b;
+}
 
 /* Hide when dismissed via [hidden] */
-.notice[hidden] { display: none !important; }
+.notice[hidden] {
+    display: none !important;
+}
